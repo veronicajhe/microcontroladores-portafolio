@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "author": "Clase de Microcontroladores",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot",
+      "top": -120,
+      "left": -340,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": -60,
+      "left": 330,
+      "attrs": {
+        "color": "green",
+        "label": "Ruido"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": 20,
+      "left": 330,
+      "attrs": {
+        "color": "red",
+        "label": "Pico"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_s",
+      "top": 120,
+      "left": 330,
+      "attrs": {
+        "value": "220"
+      },
+      "rotate": 90
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_s",
+      "top": 170,
+      "left": 400,
+      "attrs": {
+        "color": "red",
+        "label": "Umbral simple"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_h",
+      "top": 230,
+      "left": 330,
+      "attrs": {
+        "value": "220"
+      },
+      "rotate": 90
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_h",
+      "top": 280,
+      "left": 400,
+      "attrs": {
+        "color": "green",
+        "label": "Histeresis"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX0",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "pot:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pot:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "pot:SIG",
+      "esp:D34",
+      "green",
+      []
+    ],
+    [
+      "btn1:1.l",
+      "esp:D4",
+      "blue",
+      []
+    ],
+    [
+      "btn1:2.l",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "btn2:1.l",
+      "esp:D5",
+      "orange",
+      []
+    ],
+    [
+      "btn2:2.l",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp:D15",
+      "r_s:1",
+      "red",
+      []
+    ],
+    [
+      "r_s:2",
+      "led_s:A",
+      "red",
+      []
+    ],
+    [
+      "led_s:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp:D2",
+      "r_h:1",
+      "green",
+      []
+    ],
+    [
+      "r_h:2",
+      "led_h:A",
+      "green",
+      []
+    ],
+    [
+      "led_h:C",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
