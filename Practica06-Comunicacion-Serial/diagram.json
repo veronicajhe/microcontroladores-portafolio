@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "author": "Clase de Microcontroladores",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_led",
+      "top": 40,
+      "left": 330,
+      "attrs": {
+        "value": "220"
+      },
+      "rotate": 90
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led",
+      "top": 90,
+      "left": 400,
+      "attrs": {
+        "color": "red",
+        "label": "LED"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_mot",
+      "top": 160,
+      "left": 330,
+      "attrs": {
+        "value": "220"
+      },
+      "rotate": 90
+    },
+    {
+      "type": "wokwi-led",
+      "id": "motor",
+      "top": 210,
+      "left": 400,
+      "attrs": {
+        "color": "green",
+        "label": "Motor (PWM)"
+      }
+    },
+    {
+      "type": "wokwi-ntc-temperature-sensor",
+      "id": "ntc",
+      "top": -40,
+      "left": -300,
+      "attrs": {
+        "temperature": "25"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX0",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "esp:D15",
+      "r_led:1",
+      "red",
+      []
+    ],
+    [
+      "r_led:2",
+      "led:A",
+      "red",
+      []
+    ],
+    [
+      "led:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp:D4",
+      "r_mot:1",
+      "green",
+      []
+    ],
+    [
+      "r_mot:2",
+      "motor:A",
+      "green",
+      []
+    ],
+    [
+      "motor:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "ntc:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "ntc:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "ntc:OUT",
+      "esp:D34",
+      "orange",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
